@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# Secrets
+.env
+
+# Database and runtime data
+*.db
+*.sqlite3
+*.log
+data/
+
+# ML artifacts
+*.pkl
+*.joblib
+
+# Frontend
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Lab files
+lab_files/
