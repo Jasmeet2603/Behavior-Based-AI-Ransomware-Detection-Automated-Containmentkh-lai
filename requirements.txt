@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+watchdog
+psutil
+sqlalchemy
+pydantic
+pandas
+numpy
+scikit-learn
+streamlit
+plotly
+python-dotenv
+requests
+httpx
+pytest
