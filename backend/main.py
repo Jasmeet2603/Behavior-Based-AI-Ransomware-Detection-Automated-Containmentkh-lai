@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from backend.database import Base, engine
 from backend.routes.events import router
-
+from backend.routes.risk import router as risk_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -16,6 +16,7 @@ app = FastAPI(
 
 app.include_router(router)
 
+app.include_router(risk_router)
 
 @app.get("/")
 def root():
