@@ -46,10 +46,6 @@ def fetch_data(endpoint):
 @st.fragment(
     run_every="3s" if auto_refresh else None
 )
-
-@st.fragment(
-    run_every="3s" if auto_refresh else None
-)
 def render_risk_dashboard():
 
     st.header("Behavioral Threat Analysis")
