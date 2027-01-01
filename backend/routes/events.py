@@ -1,17 +1,19 @@
+
 from datetime import timezone
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from backend.database import get_db
 from backend.models.event import Event
 
+from detection.stream_processor import process_host_window
+
 from shared.schemas import (
     SecurityEvent,
     SecurityEventResponse
 )
-
 
 router = APIRouter(
     prefix="/events",
@@ -41,11 +43,27 @@ def create_event(
 
     new_event = Event(**data)
 
-    db.add(new_event)
-    db.commit()
-    db.refresh(new_event)
+    try:
+        db.add(new_event)
+        db.commit()
+        db.refresh(new_event)
 
-    return new_event
+        # Automatically calculate risk for this host.
+        process_host_window(
+            db=db,
+            host=new_event.host,
+            window_seconds=10
+        )
+
+        return new_event
+
+    except Exception as error:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Event processing failed: {str(error)}"
+        )
 
 
 @router.get("", response_model=list[SecurityEventResponse])
