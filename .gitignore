@@ -30,3 +30,11 @@ dist/
 
 # Lab files
 lab_files/
+
+#model evaluation files
+datasets/raw/
+datasets/behavioral_dataset.csv
+models/*.joblib
+models/*.png
+models/evaluation.json
+*.parquet
